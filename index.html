@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>楽園 · ktwirl</title>
+  <meta name="description" content="楽園 (Blog) and Papers by ktwirl.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-rakuen">
+  <div class="sheet sheet--rakuen">
+    <header class="masthead">
+      <div class="masthead-left">
+        <a class="wordmark" href="index.html">ktwirl</a>
+        <span class="coord" aria-hidden="true">47°31′N 121°49′W</span>
+      </div>
+      <nav class="masthead-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page"><span class="nav-jp">楽園</span><span class="nav-sub">Blog</span></a>
+        <a href="papers.html">Papers</a>
+      </nav>
+    </header>
+
+    <main class="rakuen-spread">
+      <!-- Left Column: Quiet space reserved for 楽園 (Blog) + Chopin agitato ink at lower baseline -->
+      <div class="blog-col">
+        <section class="blog-section" aria-labelledby="rakuen-heading">
+          <div class="rakuen-head">
+            <div class="rakuen-title-group">
+              <h1 id="rakuen-heading">楽園</h1>
+              <span class="rakuen-gloss">Blog</span>
+            </div>
+            <span class="rakuen-mark" aria-hidden="true">
+              <svg width="26" height="8" viewBox="0 0 26 8" fill="none">
+                <path d="M1 6.5L5 2L9 6.5L13 2L17 6.5" stroke="currentColor" stroke-width="0.85" stroke-linejoin="miter"/>
+                <path d="M22 1.8L24.2 4L22 6.2L19.8 4Z" stroke="currentColor" stroke-width="0.75"/>
+              </svg>
+            </span>
+          </div>
+
+          <p class="empty-note">No posts yet.</p>
+
+          <!-- Add future posts as:
+          <div class="entry-list">
+            <a class="entry-row" href="posts/your-post.html">
+              <span class="entry-date">2026-12-23</span>
+              <span class="entry-title">Post Title</span>
+            </a>
+          </div>
+          -->
+        </section>
+
+        <div class="chopin-marginalia" data-zoom="assets/chopin-agitato.png" data-maxw="780" role="button" tabindex="0" aria-label="View Chopin agitato manuscript">
+          <img
+            src="assets/chopin-agitato.png"
+            width="1292"
+            height="992"
+            alt="Chopin Ballade No. 1, Op. 23, agitato manuscript fragment"
+          >
+        </div>
+      </div>
+
+      <!-- Center Column: Complete misty spruce & alpine lake centerpiece with delicate edge-only feather -->
+      <figure
+        class="spruce-centerpiece"
+        data-zoom="assets/spruce-lake.jpg"
+        data-maxw="1024"
+        role="button"
+        tabindex="0"
+        aria-label="View full misty spruce and alpine lake photograph"
+      >
+        <img
+          src="assets/spruce-lake.jpg"
+          width="1024"
+          height="1460"
+          alt="Spruce trees overlooking a misty mountain lake dissolving into fog"
+        >
+      </figure>
+
+      <!-- Right Column: Diptych (Moth & Candle + Crimson Angel) above 3D Snowy Tea-Table Diorama -->
+      <aside class="study-margin" aria-label="Study marginalia">
+        <div class="margin-plates">
+          <figure class="moth-print" data-zoom="assets/moth-candle.jpg" data-maxw="760" role="button" tabindex="0" aria-label="View moth and candle print">
+            <img
+              src="assets/moth-candle.jpg"
+              width="760"
+              height="949"
+              alt="Framed vintage poster of a moth and candle: False pleasures breed genuine pain"
+            >
+          </figure>
+
+          <figure class="angel-print" data-zoom="assets/red-angel.jpg" data-maxw="980" role="button" tabindex="0" aria-label="View angel still">
+            <img
+              src="assets/red-angel.jpg"
+              width="1470"
+              height="828"
+              alt="Solitary luminous angel before crimson curtains"
+            >
+          </figure>
+        </div>
+
+        <div class="fleuron-rule" aria-hidden="true">
+          <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
+            <path d="M10 1.5V10.5M5.5 6H14.5" stroke="currentColor" stroke-width="0.7"/>
+            <path d="M10 3.2L12.8 6L10 8.8L7.2 6Z" stroke="currentColor" stroke-width="0.7"/>
+            <path d="M2 6C4.2 3.8 5.6 4.4 6.6 6C5.6 7.6 4.2 8.2 2 6Z" stroke="currentColor" stroke-width="0.65"/>
+            <path d="M18 6C15.8 3.8 14.4 4.4 13.4 6C14.4 7.6 15.8 8.2 18 6Z" stroke="currentColor" stroke-width="0.65"/>
+          </svg>
+        </div>
+
+        <div class="kissaten-box" aria-label="Interactive 3D snowy tea and study table diorama">
+          <div class="kissaten-bezel" id="kissaten-mount">
+            <canvas
+              class="kissaten-canvas"
+              id="kissaten-canvas"
+              width="520"
+              height="336"
+              aria-label="Interactive 3D snowy study desk with milk-glass lamp, translucent glass teacup, pumpkin rum strawberry pudding, authentic baked cheesecake, roasted chestnuts, jade porcelain rabbit, white rose, candle with pale moth, and open notebook"
+            ></canvas>
+          </div>
+          <div class="kissaten-bar">
+            <span class="kissaten-whisper" id="k-whisper" aria-live="polite"></span>
+            <div class="kissaten-controls">
+              <button type="button" class="k-ctrl" data-k-sound aria-pressed="false" title="Toggle sound">♪ off</button>
+              <button type="button" class="k-ctrl" id="k-expand" title="Expand tabletop">⤢</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Full-scale Fine-Press Print Viewer -->
+  <dialog class="viewer" id="viewer" aria-label="Photograph viewer">
+    <div class="viewer-frame">
+      <button type="button" class="viewer-close" id="viewer-close">Close</button>
+      <img class="viewer-img" id="viewer-img" src="" alt="">
+    </div>
+  </dialog>
+
+  <!-- Expanded Diorama Theater Dialog -->
+  <dialog class="kissaten-dialog" id="kissaten-dialog" aria-label="Expanded study table diorama">
+    <div class="kissaten-dialog-shell">
+      <button type="button" class="kissaten-dialog-close" id="k-dialog-close">Close</button>
+      <div class="kissaten-bezel" id="kissaten-dialog-mount"></div>
+      <div class="kissaten-bar">
+        <span class="kissaten-whisper" id="k-whisper-big" aria-live="polite"></span>
+        <div class="kissaten-controls">
+          <button type="button" class="k-ctrl" data-k-sound aria-pressed="false">♪ off</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const dlg = document.getElementById("viewer");
+      const img = document.getElementById("viewer-img");
+      document.querySelectorAll("[data-zoom]").forEach((el) => {
+        const open = () => {
+          img.src = el.dataset.zoom;
+          img.alt = el.querySelector("img")?.alt || el.getAttribute("aria-label") || "";
+          const maxw = Number(el.dataset.maxw || 1024);
+          img.style.maxWidth = `min(88vw, ${maxw}px)`;
+          dlg.showModal();
+        };
+        el.addEventListener("click", open);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+      document.getElementById("viewer-close").addEventListener("click", () => dlg.close());
+      dlg.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close();
+      });
+    })();
+  </script>
+  <script src="vendor/three.min.js"></script>
+  <script src="kissaten.js"></script>
+</body>
+</html>

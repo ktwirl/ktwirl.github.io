@@ -1,0 +1,858 @@
+:root {
+  color-scheme: light;
+  --paper: #f1f3ef;
+  --paper-warm: #f5f4ef;
+  --ink: #222725;
+  --ink-soft: #3a413e;
+  --muted: #5d6661;
+  --faint: #848d87;
+  --sage: #4a5e55;
+  --rose: #8b4d56;
+  --mauve: #74687a;
+  --walnut: #6b5848;
+  --rule: rgba(34, 39, 37, 0.13);
+  --rule-strong: rgba(34, 39, 37, 0.24);
+  --serif-jp: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --serif: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  --sans: "IBM Plex Sans", "Hiragino Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--paper);
+  background-image: linear-gradient(180deg, rgba(226, 234, 232, 0.5) 0%, rgba(241, 243, 239, 0) 260px);
+  color: var(--ink);
+  font: 400 0.93rem/1.68 var(--sans);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Barely-there uncoated archival paper grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--sage);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================================
+   Page Container & Compact Double-Rule Masthead
+   ========================================================= */
+.sheet {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 3rem, 80rem);
+  margin: 0 auto;
+  padding: clamp(1.1rem, 2.2vw, 1.75rem) 0 2.5rem;
+}
+
+.sheet--rakuen {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: clamp(1.2rem, 2.4vh, 2.1rem);
+}
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.62rem;
+  border-bottom: 1px solid var(--rule-strong);
+  position: relative;
+  margin-bottom: clamp(1.25rem, 2.5vh, 2rem);
+}
+
+.masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--rule);
+}
+
+.masthead-left {
+  display: flex;
+  align-items: baseline;
+  gap: 1.05rem;
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  font: italic 500 1.62rem/1 var(--serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.wordmark:hover {
+  color: var(--sage);
+}
+
+.coord {
+  font: 400 0.68rem/1 var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--faint);
+}
+
+.masthead-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 1.75rem;
+}
+
+.masthead-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42rem;
+  padding-bottom: 0.2rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  transition: color 0.18s ease;
+}
+
+.masthead-nav .nav-jp {
+  font: 400 0.96rem/1 var(--serif-jp);
+  letter-spacing: 0.06em;
+}
+
+.masthead-nav .nav-sub {
+  font: italic 400 0.84rem/1 var(--serif);
+  color: var(--faint);
+}
+
+.masthead-nav a:hover {
+  color: var(--ink);
+}
+
+.masthead-nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.masthead-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--rose);
+}
+
+/* =========================================================
+   Home (楽園): Single-Viewport Three-Column Museum Spread
+   Everything visible at once without vertical scrolling on desktop!
+   Left: 楽園 Blog + Chopin ink  |  Center: Complete Spruce Vista  |  Right: Diptych + 3D Tea Table
+   ========================================================= */
+.rakuen-spread {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.78fr) minmax(290px, 1.24fr) minmax(335px, 1.14fr);
+  gap: clamp(1.35rem, 2.8vw, 2.6rem);
+  align-items: stretch;
+  max-height: clamp(540px, calc(100svh - 6.8rem), 720px);
+}
+
+/* Left Column: Quiet Blog above, Chopin agitato ink quietly anchored at lower baseline */
+.blog-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.35rem 0 0.25rem;
+}
+
+.blog-section {
+  min-width: 0;
+}
+
+.rakuen-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 0.58rem;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 0.85rem;
+}
+
+.rakuen-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.rakuen-head h1 {
+  margin: 0;
+  font: 400 clamp(1.58rem, 2.4vw, 1.94rem)/1.15 var(--serif-jp);
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.rakuen-gloss {
+  font: italic 400 1rem/1 var(--serif);
+  color: var(--muted);
+}
+
+.rakuen-mark {
+  display: inline-flex;
+  align-items: center;
+  color: var(--sage);
+  opacity: 0.76;
+}
+
+.empty-note {
+  margin: 0;
+  padding: 0.55rem 0 0.95rem;
+  border-bottom: 1px solid var(--rule);
+  font: italic 400 1rem/1.55 var(--serif);
+  color: var(--muted);
+}
+
+.entry-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.entry-row {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr);
+  gap: 0.8rem;
+  padding: 0.58rem 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.entry-row:hover .entry-title {
+  color: var(--rose);
+}
+
+.entry-date {
+  font: 400 0.72rem/1 var(--mono);
+  color: var(--faint);
+}
+
+.entry-title {
+  font: 400 0.92rem/1.42 var(--serif-jp);
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+/* Chopin agitato ink resting naturally in the lower-left study margin */
+.chopin-marginalia {
+  padding: 0;
+  cursor: zoom-in;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.chopin-marginalia img {
+  width: min(100%, 210px);
+  height: auto;
+  mix-blend-mode: multiply;
+  opacity: 0.76;
+  filter: sepia(0.20) contrast(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 72%, transparent 100%);
+  transition: opacity 0.3s ease;
+  user-select: none;
+}
+
+.chopin-marginalia:hover img {
+  opacity: 0.96;
+}
+
+/* =========================================================
+   Center Column: Complete Spruce & Alpine Lake Photograph
+   Preserves 100% clarity & integrity of the photo; ONLY a
+   whisper-soft ~8% outer edge fade dissolves into #f1f3ef!
+   ========================================================= */
+.spruce-centerpiece {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.spruce-centerpiece img {
+  height: 100%;
+  max-height: clamp(470px, calc(100svh - 7.4rem), 680px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  /* Delicate edge-only feather (~8% perimeter) keeping the entire lake & spruce canopy crisp and intact! */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 4.5%, #000 9.5%, #000 90.5%, rgba(0, 0, 0, 0.72) 95.5%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 8.5%, #000 91.5%, rgba(0, 0, 0, 0.72) 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 4.5%, #000 9.5%, #000 90.5%, rgba(0, 0, 0, 0.72) 95.5%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.72) 4%, #000 8.5%, #000 91.5%, rgba(0, 0, 0, 0.72) 96%, transparent 100%);
+  mask-composite: intersect;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.spruce-centerpiece:hover img {
+  transform: scale(1.008);
+}
+
+/* =========================================================
+   Right Column: Balanced Diptych + 3D Snowy Tea-Table Diorama
+   Sized harmoniously so the entire column fits cleanly in 100svh!
+   ========================================================= */
+.study-margin {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.25rem 0;
+}
+
+.margin-plates {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 0.95rem;
+  align-items: center;
+}
+
+.moth-print,
+.angel-print {
+  margin: 0;
+  padding: 5px;
+  background: rgba(250, 249, 245, 0.94);
+  border: 1px solid rgba(34, 39, 37, 0.12);
+  box-shadow: 0 5px 16px rgba(34, 39, 37, 0.055);
+  cursor: zoom-in;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.moth-print:hover,
+.angel-print:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 9px 24px rgba(34, 39, 37, 0.10);
+}
+
+.moth-print img {
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+}
+
+.angel-print img {
+  width: 100%;
+  height: auto;
+}
+
+/* Delicate bookbinder fleuron rule */
+.fleuron-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0;
+  color: var(--walnut);
+  opacity: 0.6;
+}
+
+.fleuron-rule::before,
+.fleuron-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* =========================================================
+   Clean Recessed Interactive 3D Snowy Tea-Table Diorama Box
+   ========================================================= */
+.kissaten-box {
+  width: 100%;
+  background: #231c18;
+  border: 1px solid rgba(56, 44, 36, 0.42);
+  box-shadow:
+    0 12px 28px rgba(30, 26, 22, 0.12),
+    0 2px 6px rgba(30, 26, 22, 0.08);
+  padding: 5px 5px 4px;
+}
+
+.kissaten-bezel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(212, 192, 152, 0.22);
+  background: #161214;
+}
+
+.kissaten-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 336;
+  background: #161214;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.kissaten-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.38rem 0.42rem 0.14rem;
+  color: #d6cbbd;
+  font: 400 0.67rem/1 var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.kissaten-whisper {
+  font: 400 0.72rem/1.2 var(--serif-jp);
+  letter-spacing: 0.11em;
+  color: #efe2cf;
+  min-height: 0.94rem;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.kissaten-whisper.is-shown {
+  opacity: 0.96;
+}
+
+.kissaten-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.k-ctrl {
+  appearance: none;
+  border: 0;
+  padding: 0.14rem 0.3rem;
+  background: transparent;
+  color: rgba(232, 222, 206, 0.72);
+  font: 400 0.66rem/1 var(--mono);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.k-ctrl:hover,
+.k-ctrl[aria-pressed="true"] {
+  color: #f4dfae;
+}
+
+/* Expanded Diorama Theater Dialog */
+.kissaten-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 840px);
+  overflow: visible;
+}
+
+.kissaten-dialog::backdrop {
+  background: rgba(20, 18, 17, 0.80);
+  backdrop-filter: blur(6px);
+}
+
+.kissaten-dialog-shell {
+  width: min(90vw, 800px);
+  padding: 7px 7px 5px;
+  background: #231c18;
+  border: 1px solid rgba(212, 192, 152, 0.25);
+  box-shadow: 0 30px 76px rgba(10, 7, 5, 0.52);
+  position: relative;
+}
+
+.kissaten-dialog-close {
+  position: absolute;
+  top: -2.15rem;
+  right: 0;
+  appearance: none;
+  border: 1px solid rgba(238, 228, 212, 0.38);
+  background: rgba(28, 22, 18, 0.88);
+  color: #e6dac8;
+  font: 400 0.7rem/1 var(--mono);
+  letter-spacing: 0.06em;
+  padding: 0.38rem 0.72rem;
+  cursor: pointer;
+}
+
+.kissaten-dialog-close:hover {
+  color: #fff3d6;
+  border-color: rgba(243, 223, 178, 0.68);
+}
+
+/* =========================================================
+   Papers Page: Compact, Quiet Tufte Bibliography Spread
+   ========================================================= */
+.papers-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(226px, 0.74fr);
+  gap: clamp(1.8rem, 4.5vw, 3.8rem);
+  align-items: start;
+}
+
+.papers-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 0.35rem;
+}
+
+.papers-head h1 {
+  margin: 0;
+  font: 400 1.55rem/1.15 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.papers-sub {
+  font: 400 0.7rem/1 var(--mono);
+  color: var(--faint);
+}
+
+.paper-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.paper-item {
+  padding: 0.62rem 0;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.paper-item h2 {
+  margin: 0 0 0.18rem;
+  font: 500 0.845rem/1.38 var(--sans);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.paper-sep {
+  margin: 0 0.28rem;
+  color: var(--faint);
+  font-weight: 400;
+}
+
+.authors {
+  margin-bottom: 0.18rem;
+  font-size: 0.765rem;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+.authors summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.authors summary::-webkit-details-marker {
+  display: none;
+}
+
+.authors-full {
+  margin-top: 0.22rem;
+}
+
+.authors-toggle {
+  margin-left: 0.38rem;
+  font-size: 0.72rem;
+  color: var(--sage);
+  text-decoration: underline;
+  text-decoration-color: rgba(74, 94, 85, 0.35);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.authors summary:hover .authors-toggle {
+  color: var(--rose);
+  text-decoration-color: var(--rose);
+}
+
+.authors-hide,
+.authors[open] .author-preview,
+.authors[open] .authors-show {
+  display: none;
+}
+
+.authors[open] .authors-hide {
+  display: inline;
+  margin-left: 0;
+}
+
+.me {
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(74, 94, 85, 0.32);
+  text-underline-offset: 2px;
+}
+
+.paper-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
+.paper-meta em {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.venue-main {
+  color: var(--rose);
+  font-style: normal;
+}
+
+.meta-sep {
+  color: rgba(34, 39, 37, 0.22);
+}
+
+.paper-links {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.paper-links a {
+  color: var(--sage);
+  text-decoration: underline;
+  text-decoration-color: rgba(74, 94, 85, 0.3);
+  text-underline-offset: 2px;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+
+.paper-links a:hover {
+  color: var(--rose);
+  text-decoration-color: var(--rose);
+}
+
+/* Quiet right Tufte sidenote column on Papers page with clean archival print */
+.papers-margin {
+  min-width: 0;
+  padding-top: 2.2rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.falls-plate {
+  margin: 0;
+  width: min(100%, 248px);
+  padding: 6px;
+  background: rgba(250, 249, 245, 0.94);
+  border: 1px solid rgba(34, 39, 37, 0.13);
+  box-shadow: 0 6px 18px rgba(32, 36, 35, 0.06);
+  cursor: zoom-in;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.falls-plate:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 24px rgba(32, 36, 35, 0.10);
+}
+
+.falls-plate img {
+  width: 100%;
+  height: auto;
+}
+
+.sidenote {
+  margin: 0;
+  font: italic 400 0.86rem/1.55 var(--serif);
+  color: var(--muted);
+}
+
+.sidenote-rabbit {
+  display: block;
+  width: 28px;
+  height: auto;
+  color: var(--walnut);
+  opacity: 0.55;
+  margin-top: 0.2rem;
+}
+
+/* =========================================================
+   Flat Fine-Press Print Viewer Dialog
+   ========================================================= */
+.viewer {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: 92vw;
+  max-height: 92svh;
+  overflow: visible;
+}
+
+.viewer::backdrop {
+  background: rgba(241, 243, 239, 0.92);
+  backdrop-filter: blur(4px);
+}
+
+.viewer-frame {
+  padding: 10px;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-warm);
+  box-shadow: 0 18px 48px rgba(36, 30, 24, 0.14);
+  position: relative;
+}
+
+.viewer-img {
+  display: block;
+  max-width: min(88vw, 1024px);
+  max-height: 82svh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.viewer-close {
+  position: absolute;
+  top: -2.1rem;
+  right: 0;
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-warm);
+  color: var(--muted);
+  font: 400 0.7rem/1 var(--mono);
+  letter-spacing: 0.06em;
+  padding: 0.36rem 0.65rem;
+  cursor: pointer;
+}
+
+.viewer-close:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+/* =========================================================
+   Responsive Breakpoints
+   ========================================================= */
+@media (max-width: 1020px) {
+  .sheet {
+    width: min(100% - 2rem, 74rem);
+  }
+
+  .sheet--rakuen {
+    min-height: 0;
+    padding-bottom: 3rem;
+  }
+
+  .rakuen-spread {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: none;
+    gap: 2rem;
+  }
+
+  .spruce-centerpiece {
+    order: -1;
+    height: auto;
+  }
+
+  .spruce-centerpiece img {
+    width: min(100%, 440px);
+    height: auto;
+    max-height: none;
+  }
+
+  .blog-col {
+    gap: 1.5rem;
+  }
+
+  .study-margin {
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+    gap: 1.25rem;
+  }
+
+  .papers-spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.2rem;
+  }
+
+  .papers-margin {
+    padding-left: 0;
+    padding-top: 1.25rem;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: flex-start;
+    gap: 1.35rem;
+    flex-wrap: wrap;
+  }
+
+  .falls-plate {
+    width: 204px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sheet {
+    width: min(100% - 1.5rem, 74rem);
+    padding-top: 1.1rem;
+  }
+
+  .margin-plates {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+
+  .moth-print,
+  .angel-print {
+    max-width: 270px;
+  }
+}
